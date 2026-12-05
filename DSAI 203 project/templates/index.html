@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Continental IT & Cloud Solutions enterprise sales and operations dashboard">
+  <title>Continental IT & Cloud Solutions - Enterprise BI Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/radar.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/hierarchy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container-fluid dashboard-shell">
+      <div class="topbar-content">
+        <div>
+          <p class="eyebrow mb-1">Enterprise intelligence</p>
+          <h1>Continental IT &amp; Cloud Solutions - Enterprise BI Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <span class="live-indicator"><span></span> Live database</span>
+          <button class="btn btn-light" type="button" data-bs-toggle="modal" data-bs-target="#addSaleModal">+ Add Sale</button>
+          <button class="btn btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload Excel</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid dashboard-shell py-4">
+    <section class="filter-panel mb-4" aria-labelledby="filtersTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow mb-1">Explore performance</p>
+          <h2 id="filtersTitle">Global filters</h2>
+        </div>
+        <button id="resetFilters" class="btn btn-sm btn-outline-secondary" type="button">Reset Filters</button>
+      </div>
+      <div class="filter-grid">
+        <label class="filter-field">
+          <span>Region</span>
+          <select id="regionFilter" class="form-select">
+            <option value="">All</option>
+            <option>APAC</option><option>Europe</option><option>MEA</option><option>North America</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Branch</span>
+          <select id="branchFilter" class="form-select">
+            <option value="">All</option>
+            <option>Berlin</option><option>Singapore</option><option>New York</option>
+            <option>Madrid</option><option>Cairo</option><option>Tokyo</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Category</span>
+          <select id="categoryFilter" class="form-select">
+            <option value="">All</option>
+            <option>Hardware</option><option>Software</option><option>Security</option><option>IoT</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Quarter</span>
+          <select id="quarterFilter" class="form-select">
+            <option value="">All</option>
+            <option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>Start Date</span>
+          <input id="startDateFilter" class="form-control" type="date">
+        </label>
+        <label class="filter-field">
+          <span>End Date</span>
+          <input id="endDateFilter" class="form-control" type="date">
+        </label>
+      </div>
+    </section>
+
+    <section aria-label="Executive summary">
+      <div class="kpi-grid mb-3">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Revenue ($)</span>
+          <strong id="kpiRevenue" class="kpi-value">-</strong>
+          <span class="kpi-footnote">Across selected sales</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Net Profit ($)</span>
+          <strong id="kpiProfit" class="kpi-value">-</strong>
+          <span class="kpi-footnote">After product costs</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Blended Margin (%)</span>
+          <strong id="kpiMargin" class="kpi-value">-</strong>
+          <span class="kpi-footnote">Profit as a share of revenue</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Total Orders</span>
+          <strong id="kpiOrders" class="kpi-value">-</strong>
+          <span class="kpi-footnote">Recorded transactions</span>
+        </article>
+      </div>
+      <div id="insightsBanner" class="insights-banner" aria-live="polite">
+        <div class="empty-message">Loading executive insights...</div>
+      </div>
+    </section>
+
+    <section class="chart-grid chart-grid-even mt-4" aria-label="Global and sales trend charts">
+      <article class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <p class="chart-index">01 / Geography</p>
+            <h2>Global Branch Performance Map</h2>
+          </div>
+          <span class="chart-note">Revenue by location</span>
+        </div>
+        <div id="branchMap" class="chart-area chart-map" role="img" aria-label="Map of revenue across six branches"></div>
+      </article>
+      <article class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <p class="chart-index">02 / Trend</p>
+            <h2>Revenue &amp; Net Profit</h2>
+          </div>
+          <div class="radio-group" role="group" aria-label="Time series granularity">
+            <label><input type="radio" name="timeGranularity" value="monthly" checked><span>Monthly</span></label>
+            <label><input type="radio" name="timeGranularity" value="quarterly"><span>Quarterly</span></label>
+            <label><input type="radio" name="timeGranularity" value="yearly"><span>Yearly</span></label>
+          </div>
+        </div>
+        <div id="salesTrend" class="chart-area" role="img" aria-label="Revenue and net profit trend"></div>
+      </article>
+    </section>
+
+    <section class="chart-grid chart-grid-wide mt-4" aria-label="Product and target charts">
+      <article class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <p class="chart-index">03 / Product mix</p>
+            <h2>Product Category Revenue by Branch</h2>
+          </div>
+          <div class="radio-group" role="group" aria-label="Category chart layout">
+            <label><input type="radio" name="categoryMode" value="stacked" checked><span>Stacked</span></label>
+            <label><input type="radio" name="categoryMode" value="clustered"><span>Clustered</span></label>
+          </div>
+        </div>
+        <div id="categoryRevenue" class="chart-area" role="img" aria-label="Category revenue by branch"></div>
+      </article>
+      <article class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <p class="chart-index">04 / Target</p>
+            <h2>Sales Target Attainment</h2>
+          </div>
+          <span id="targetBranchLabel" class="chart-note">All branches</span>
+        </div>
+        <div id="targetGauge" class="chart-area chart-gauge" role="img" aria-label="Sales target attainment gauge"></div>
+        <p id="targetGaugeCaption" class="gauge-caption">Filtered revenue compared with annual targets</p>
+      </article>
+    </section>
+
+    <section class="extra-section mt-4" aria-labelledby="extraTitle">
+      <div class="extra-heading">
+        <div>
+          <p class="eyebrow mb-1">Explore further</p>
+          <h2 id="extraTitle">Advanced analytics</h2>
+        </div>
+        <div class="extra-controls">
+          <label class="check-control">
+            <input id="showPca" type="checkbox">
+            <span>Show Unsupervised PCA &amp; Clustering</span>
+          </label>
+          <label for="clusterCount" class="visually-hidden">Cluster count</label>
+          <select id="clusterCount" class="form-select form-select-sm" aria-label="Cluster count">
+            <option value="2">K = 2</option>
+            <option value="3" selected>K = 3</option>
+            <option value="4">K = 4</option>
+          </select>
+          <label class="check-control">
+            <input id="showTreemap" type="checkbox">
+            <span>Show Hierarchical Revenue Treemap</span>
+          </label>
+          <label class="check-control">
+            <input id="showHr" type="checkbox">
+            <span>Show Privacy-Preserving HR Efficiency</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="pcaPanel" class="extra-panel" hidden>
+        <div class="chart-grid chart-grid-even">
+          <article class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <p class="chart-index">05 / Segmentation</p>
+                <h2>Unsupervised Product Clustering</h2>
+              </div>
+              <span id="pcaSubtitle" class="chart-note">PCA projection</span>
+            </div>
+            <div id="pcaScatter" class="chart-area" role="img" aria-label="PCA product cluster scatter plot"></div>
+          </article>
+          <article class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <p class="chart-index">06 / Variance</p>
+                <h2>PCA Explained Variance</h2>
+              </div>
+              <span id="screeSubtitle" class="chart-note">Scree plot</span>
+            </div>
+            <div id="pcaScree" class="chart-area" role="img" aria-label="PCA explained variance scree plot"></div>
+          </article>
+        </div>
+      </div>
+
+      <div id="treemapPanel" class="extra-panel mt-3" hidden>
+        <article class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <p class="chart-index">07 / Composition</p>
+              <h2>Hierarchical Revenue Treemap</h2>
+            </div>
+            <span class="chart-note">Select a region or branch to drill down</span>
+          </div>
+          <div id="revenueTreemap" class="chart-area chart-treemap" role="img" aria-label="Revenue hierarchy treemap"></div>
+        </article>
+      </div>
+
+      <div id="hrPanel" class="extra-panel mt-3" hidden>
+        <article class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <p class="chart-index">08 / Operations</p>
+              <h2>Workforce, Profit &amp; Operating Cost</h2>
+            </div>
+            <span class="chart-note">Branch-level aggregates only</span>
+          </div>
+          <div id="hrEfficiency" class="chart-area" role="img" aria-label="Branch workforce and operating cost chart"></div>
+        </article>
+      </div>
+    </section>
+    <div id="globalError" class="global-error mt-3" role="status" hidden></div>
+  </main>
+
+  <div class="modal fade" id="addSaleModal" tabindex="-1" aria-labelledby="addSaleTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="addSaleForm">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow mb-1">Record transaction</p>
+              <h2 id="addSaleTitle" class="modal-title">Add Sale</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="saleFormMessage" class="form-message" role="alert" hidden></div>
+            <label class="form-label" for="saleDate">Sale date</label>
+            <input id="saleDate" name="sale_date" class="form-control mb-3" type="date" required>
+            <label class="form-label" for="saleBranch">Branch</label>
+            <select id="saleBranch" name="branch_name" class="form-select mb-3" required>
+              <option value="">Choose a branch</option>
+              <option>Berlin</option><option>Singapore</option><option>New York</option>
+              <option>Madrid</option><option>Cairo</option><option>Tokyo</option>
+            </select>
+            <label class="form-label" for="saleSku">Product</label>
+            <select id="saleSku" name="sku" class="form-select mb-3" required>
+              <option value="">Choose a product</option>
+              <option value="PRD-101">PRD-101 - Enterprise Cloud Server X1</option>
+              <option value="PRD-102">PRD-102 - AI Analytics Suite Pro</option>
+              <option value="PRD-103">PRD-103 - CyberShield Firewall Appliance</option>
+              <option value="PRD-104">PRD-104 - Smart IoT Gateway Hub</option>
+              <option value="PRD-105">PRD-105 - Workstation ProBook 16</option>
+              <option value="PRD-106">PRD-106 - DataSync ERP Connector</option>
+              <option value="PRD-107">PRD-107 - ZeroTrust Endpoint License</option>
+              <option value="PRD-108">PRD-108 - Edge Sensor Node Pack</option>
+            </select>
+            <label class="form-label" for="saleQuantity">Quantity</label>
+            <input id="saleQuantity" name="quantity" class="form-control" type="number" min="1" step="1" required>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button id="saveSaleButton" class="btn btn-primary" type="submit">Save Sale</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="uploadForm">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow mb-1">Import records</p>
+              <h2 id="uploadTitle" class="modal-title">Upload Excel</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="uploadFormMessage" class="form-message" role="alert" hidden></div>
+            <label class="form-label" for="excelFile">Excel file (.xlsx or .xls)</label>
+            <input id="excelFile" name="file" class="form-control" type="file" accept=".xlsx,.xls" required>
+            <p class="form-hint mt-2 mb-0">The uploaded workbook is processed by the project ETL pipeline.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button id="uploadFileButton" class="btn btn-primary" type="submit">Upload File</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/charts_core.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts_extra.js') }}"></script>
+</body>
+</html>
