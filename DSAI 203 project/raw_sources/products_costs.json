@@ -1,0 +1,82 @@
+[
+  {
+    "sku": "PRD-101",
+    "product_name": "Enterprise Cloud Server X1",
+    "category": "Hardware",
+    "currency": "USD",
+    "unit_price": 2400.0,
+    "unit_cost": 1450.0
+  },
+  {
+    "sku": "PRD-102",
+    "product_name": "AI Analytics Suite Pro",
+    "category": "Software",
+    "currency": "USD",
+    "unit_price": 1200.0,
+    "unit_cost": 220.0
+  },
+  {
+    "sku": "PRD-103",
+    "product_name": "CyberShield Firewall Appliance",
+    "category": "Security",
+    "currency": "EUR",
+    "unit_price": 1500.0,
+    "unit_cost": 820.0
+  },
+  {
+    "sku": "PRD-104",
+    "product_name": "Smart IoT Gateway Hub",
+    "category": "IoT",
+    "currency": "SGD",
+    "unit_price": 950.0,
+    "unit_cost": 510.0
+  },
+  {
+    "sku": "PRD-105",
+    "product_name": "Workstation ProBook 16",
+    "category": "Hardware",
+    "currency": "USD",
+    "unit_price": 1650.0,
+    "unit_cost": 1100.0
+  },
+  {
+    "sku": "PRD-106",
+    "product_name": "DataSync ERP Connector",
+    "category": "Software",
+    "currency": "EUR",
+    "unit_price": 850.0,
+    "unit_cost": 180.0
+  },
+  {
+    "sku": "PRD-107",
+    "product_name": "ZeroTrust Endpoint License",
+    "category": "Security",
+    "currency": "USD",
+    "unit_price": 450.0,
+    "unit_cost": 90.0
+  },
+  {
+    "sku": "PRD-108",
+    "product_name": "Edge Sensor Node Pack",
+    "category": "IoT",
+    "currency": "EGP",
+    "unit_price": 18000.0,
+    "unit_cost": 11500.0
+  },
+  {
+    "sku": "  PRD-101 ",
+    "product_name": "  Enterprise   Cloud Server X1  ",
+    "category": " Hardware ",
+    "currency": "usd",
+    "unit_price": 2400.0,
+    "unit_cost": 1450.0
+  },
+  {
+    "sku": "PRD-103",
+    "product_name": "CyberShield Firewall Appliance",
+    "category": "Security",
+    "currency": "EUR",
+    "unit_price": 1500.0,
+    "unit_cost": 820.0
+  }
+]

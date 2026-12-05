@@ -1,0 +1,26 @@
+branch_name,city,country,region_name,currency,period,headcount,avg_salary,operating_cost,employee_name,national_id
+Berlin,Berlin,Germany,Europe,EUR,2026-Q1,85,5200,68000.0,Hans Mueller,ID-9000
+  Berlin  ,Berlin,Germany,Europe,EUR,2026-Q2,87,5300,70720.0,Hans Mueller,ID-9001
+Berlin,Berlin,Germany,Europe,eur,2026-Q3,89,5400,73440.0,Hans Mueller,ID-9002
+Berlin,Berlin,Germany,Europe,EUR,2026-Q4,91,5500,76160.0,Hans Mueller,ID-9003
+Singapore,Singapore,Singapore,APAC,SGD,2026-Q1,78,6400,74000.0,Wei Lin,ID-9010
+Singapore,Singapore,Singapore,APAC,SGD,2026-Q2,80,6500,76960.0,Wei Lin,ID-9011
+Singapore,Singapore,Singapore,APAC,sgd,2026-Q3,82,6600,79920.0,Wei Lin,ID-9012
+Singapore,Singapore,Singapore,APAC,SGD,2026-Q4,84,6700,82880.0,Wei Lin,ID-9013
+New York,New York,USA,North America,USD,2026-Q1,92,6800,95000.0,Sarah Jenkins,ID-9020
+  New York  ,New York,USA,North America,USD,2026-Q2,94,6900,98800.0,Sarah Jenkins,ID-9021
+New York,New York,USA,North America,usd,2026-Q3,96,7000,102600.0,Sarah Jenkins,ID-9022
+New York,New York,USA,North America,USD,2026-Q4,98,7100,106400.0,Sarah Jenkins,ID-9023
+Madrid,Madrid,Spain,Europe,EUR,2026-Q1,70,4600,222750.0,Carlos Ruiz,ID-9030
+Madrid,Madrid,Spain,Europe,EUR,2026-Q2,72,4700,247500.0,Carlos Ruiz,ID-9031
+Madrid,Madrid,Spain,Europe,eur,2026-Q3,74,4800,272250.0,Carlos Ruiz,ID-9032
+Madrid,Madrid,Spain,Europe,EUR,2026-Q4,76,4900,297000.0,Carlos Ruiz,ID-9033
+Cairo,Cairo,Egypt,MEA,EGP,2026-Q1,65,28000,620000.0,Ahmed Hassan,ID-9040
+  Cairo  ,Cairo,Egypt,MEA,EGP,2026-Q2,67,28100,644800.0,Ahmed Hassan,ID-9041
+Cairo,Cairo,Egypt,MEA,egp,2026-Q3,69,28200,669600.0,Ahmed Hassan,ID-9042
+Cairo,Cairo,Egypt,MEA,EGP,2026-Q4,71,28300,694400.0,Ahmed Hassan,ID-9043
+Tokyo,Tokyo,Japan,APAC,USD,2026-Q1,60,5100,62000.0,Kenji Sato,ID-9050
+Tokyo,Tokyo,Japan,APAC,USD,2026-Q2,62,5200,64480.0,Kenji Sato,ID-9051
+Tokyo,Tokyo,Japan,APAC,usd,2026-Q3,64,5300,66960.0,Kenji Sato,ID-9052
+Tokyo,Tokyo,Japan,APAC,USD,2026-Q4,66,5400,69440.0,Kenji Sato,ID-9053
+Berlin,Berlin,Germany,Europe,EUR,2026-Q1,85,5200,68000.0,Hans Mueller,ID-9000
