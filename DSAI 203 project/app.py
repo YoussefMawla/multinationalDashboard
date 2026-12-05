@@ -1,6 +1,6 @@
 import sqlite3
 from pathlib import Path
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from etl_pipeline import DB_PATH, run_etl
 import analytics
 
@@ -309,6 +309,38 @@ def upload_excel():
 
     etl_result = run_etl(sales_xlsx_path=save_path)
     return jsonify({"message": "Excel processed and DB updated", "etl": etl_result}), 200
+
+
+# 11) GET /api/analytics/pca-clusters
+@app.get("/api/analytics/pca-clusters")
+def get_pca_clusters():
+    k = int(request.args.get("k", 3))
+    branch = request.args.get("branch")
+    region = request.args.get("region")
+    return jsonify(analytics.product_pca_clustering(DB_PATH, k=k, branch=branch, region=region))
+
+
+# 12) GET /api/analytics/insights
+@app.get("/api/analytics/insights")
+def get_executive_insights():
+    return jsonify(
+        analytics.executive_narrative_insights(
+            DB_PATH,
+            branch=request.args.get("branch"),
+            region=request.args.get("region"),
+            category=request.args.get("category"),
+            quarter=request.args.get("quarter"),
+        )
+    )
+
+
+# 13) GET /
+@app.get("/")
+def index():
+    template_path = Path(app.root_path) / app.template_folder / "index.html"
+    if not template_path.is_file():
+        return jsonify({"message": "Frontend is not available yet."})
+    return render_template("index.html")
 
 
 if __name__ == "__main__":

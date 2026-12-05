@@ -1,4 +1,6 @@
 flask
 pandas
 openpyxl
+numpy
+scikit-learn
 gunicorn
